@@ -1,0 +1,1038 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منصة اختبارات الاستماع STEP - كل البطاقات</title>
+    <!-- خط Cairo -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-red: #d32f2f;
+            --primary-dark: #9a0007;
+            --primary-light: #ff6659;
+            --bg-color: #fcf8f8;
+            --card-bg: #ffffff;
+            --text-main: #2b2b2b;
+            --text-muted: #666666;
+            --correct-bg: #e8f5e9;
+            --correct-border: #2e7d32;
+            --correct-text: #1b5e20;
+            --wrong-bg: #ffebee;
+            --wrong-border: #c62828;
+            --wrong-text: #b71c1c;
+            --border-color: #e0e0e0;
+            --shadow: 0 4px 12px rgba(211, 47, 47, 0.08);
+        }
+
+        * {
+            box-sizing: border-box;
+            font-family: 'Cairo', sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px 15px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 850px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 25px;
+            background: var(--card-bg);
+            padding: 25px 20px;
+            border-radius: 16px;
+            box-shadow: var(--shadow);
+            border-top: 6px solid var(--primary-red);
+        }
+
+        header h1 {
+            color: var(--primary-red);
+            font-size: 1.8rem;
+            font-weight: 800;
+            margin-bottom: 5px;
+        }
+
+        header p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            font-weight: 600;
+        }
+
+        .section-header {
+            font-size: 1.3rem;
+            font-weight: 800;
+            color: var(--primary-red);
+            margin: 25px 0 15px 0;
+            padding-bottom: 5px;
+            border-bottom: 2px solid var(--primary-light);
+        }
+
+        .dashboard {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .grid-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+        }
+
+        .model-card {
+            background: var(--card-bg);
+            padding: 18px 16px;
+            border-radius: 14px;
+            border: 2px solid transparent;
+            box-shadow: var(--shadow);
+            cursor: pointer;
+            transition: all 0.25s ease;
+            text-align: right;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .model-card:hover {
+            border-color: var(--primary-red);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(211, 47, 47, 0.15);
+        }
+
+        .model-card.featured {
+            background: linear-gradient(135deg, #ffffff 0%, #fff0f0 100%);
+            border: 2px solid var(--primary-red);
+        }
+
+        .model-card h3 {
+            color: var(--primary-red);
+            font-size: 1.05rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .model-card p {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .badge-count {
+            display: inline-block;
+            margin-top: 10px;
+            background-color: var(--primary-red);
+            color: white;
+            padding: 3px 10px;
+            border-radius: 12px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            align-self: flex-start;
+        }
+
+        .quiz-view {
+            display: none;
+        }
+
+        .quiz-header-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .back-btn {
+            background: none;
+            border: none;
+            color: var(--primary-red);
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .progress-container {
+            background: var(--card-bg);
+            padding: 15px 20px;
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+            margin-bottom: 20px;
+        }
+
+        .progress-info {
+            display: flex;
+            justify-content: space-between;
+            font-weight: 700;
+            font-size: 0.95rem;
+            margin-bottom: 8px;
+            color: var(--text-main);
+        }
+
+        .progress-bar-bg {
+            height: 10px;
+            background-color: #f0f0f0;
+            border-radius: 5px;
+            overflow: hidden;
+        }
+
+        .progress-bar-fill {
+            height: 100%;
+            background-color: var(--primary-red);
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        .record-tag {
+            display: inline-block;
+            background-color: var(--primary-red);
+            color: white;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-weight: 700;
+            font-size: 0.85rem;
+            margin-bottom: 15px;
+            dir: ltr;
+        }
+
+        .question-card {
+            background: var(--card-bg);
+            border-radius: 16px;
+            padding: 25px;
+            box-shadow: var(--shadow);
+            margin-bottom: 20px;
+        }
+
+        .question-text {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: #1a1a1a;
+            margin-bottom: 20px;
+            direction: ltr;
+            text-align: left;
+            line-height: 1.5;
+        }
+
+        .options-container {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            direction: ltr;
+            text-align: left;
+        }
+
+        .option-item {
+            display: flex;
+            align-items: center;
+            padding: 14px 18px;
+            border: 2px solid var(--border-color);
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-weight: 600;
+            font-size: 1rem;
+            position: relative;
+        }
+
+        .option-item:hover:not(.disabled) {
+            border-color: var(--primary-light);
+            background-color: #fff8f8;
+        }
+
+        .option-item input[type="radio"] {
+            margin-right: 12px;
+            accent-color: var(--primary-red);
+            transform: scale(1.2);
+        }
+
+        .option-item.selected {
+            border-color: var(--primary-red);
+            background-color: #fff0f0;
+        }
+
+        .option-item.correct {
+            background-color: var(--correct-bg) !important;
+            border-color: var(--correct-border) !important;
+            color: var(--correct-text) !important;
+        }
+
+        .option-item.wrong {
+            background-color: var(--wrong-bg) !important;
+            border-color: var(--wrong-border) !important;
+            color: var(--wrong-text) !important;
+        }
+
+        .option-item.disabled {
+            cursor: default;
+        }
+
+        .feedback-badge {
+            margin-left: auto;
+            font-weight: 800;
+            font-size: 1.1rem;
+            direction: rtl;
+        }
+
+        .actions-container {
+            display: flex;
+            justify-content: flex-end;
+            margin-top: 15px;
+        }
+
+        .btn-action {
+            background-color: var(--primary-red);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 8px;
+            font-size: 1.05rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background 0.2s, transform 0.1s;
+            box-shadow: 0 3px 8px rgba(211, 47, 47, 0.3);
+        }
+
+        .btn-action:hover {
+            background-color: var(--primary-dark);
+        }
+
+        .btn-action:active {
+            transform: scale(0.98);
+        }
+
+        .btn-action:disabled {
+            background-color: #ccc;
+            box-shadow: none;
+            cursor: not-allowed;
+        }
+
+        .results-card {
+            display: none;
+            background: var(--card-bg);
+            border-radius: 16px;
+            padding: 35px 20px;
+            text-align: center;
+            box-shadow: var(--shadow);
+        }
+
+        .results-card h2 {
+            color: var(--text-main);
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+            font-weight: 800;
+        }
+
+        .score-circle {
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            background: var(--wrong-bg);
+            border: 6px solid var(--primary-red);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 20px auto;
+            font-size: 2.2rem;
+            font-weight: 900;
+            color: var(--primary-red);
+        }
+
+        .results-summary {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--text-muted);
+            margin-bottom: 25px;
+        }
+
+        .result-btns {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn-secondary {
+            background-color: #f0f0f0;
+            color: var(--text-main);
+            border: none;
+            padding: 12px 25px;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .btn-secondary:hover {
+            background-color: #e0e0e0;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>منصة اختبارات الاستماع STEP - كافة البطاقات</h1>
+        <p>تدرب على كل بطاقة/مستطيل بشكل مستقل أو عبر الاختبارات المجمعة</p>
+    </header>
+
+    <!-- Dashboard -->
+    <div id="dashboard" class="dashboard">
+        <div class="section-header">🔥 الاختبارات المجمعة والشاملة</div>
+        <div class="grid-cards">
+            <div class="model-card featured" onclick="startQuiz('g_all')">
+                <h3>🏆 الاختبار الشامل لجميع البطاقات</h3>
+                <p>يحتوي على كافة بطاقات وقصص الملف بالكامل.</p>
+                <span class="badge-count" id="count-all">0 سؤالاً</span>
+            </div>
+            <div class="model-card featured" onclick="startQuiz('g_1_10')">
+                <h3>📚 كويز مجمع (البطاقات 1 - 10)</h3>
+                <p>اختبار شامل يجمع أول 10 بطاقات.</p>
+                <span class="badge-count" id="count-1-10">0 سؤالاً</span>
+            </div>
+            <div class="model-card featured" onclick="startQuiz('g_11_20')">
+                <h3>📚 كويز مجمع (البطاقات 11 - 20)</h3>
+                <p>اختبار شامل يجمع البطاقات من 11 إلى 20.</p>
+                <span class="badge-count" id="count-11-20">0 سؤالاً</span>
+            </div>
+            <div class="model-card featured" onclick="startQuiz('g_21_30')">
+                <h3>📚 كويز مجمع (البطاقات 21 - 30)</h3>
+                <p>اختبار شامل يجمع البطاقات من 21 إلى 30.</p>
+                <span class="badge-count" id="count-21-30">0 سؤالاً</span>
+            </div>
+            <div class="model-card featured" onclick="startQuiz('g_31_40')">
+                <h3>📚 كويز مجمع (البطاقات 31 - 40)</h3>
+                <p>اختبار شامل يجمع البطاقات من 31 إلى 40.</p>
+                <span class="badge-count" id="count-31-40">0 سؤالاً</span>
+            </div>
+            <div class="model-card featured" onclick="startQuiz('g_41_end')">
+                <h3>📚 كويز مجمع (البطاقات 41 - الأخيرة)</h3>
+                <p>اختبار شامل يجمع باقي البطاقات من 41 إلى النهاية.</p>
+                <span class="badge-count" id="count-41-end">0 سؤالاً</span>
+            </div>
+        </div>
+
+        <div class="section-header">📖 كويز مستقل لكل بطاقة/مستطيل على حدة</div>
+        <div class="grid-cards" id="passages-grid">
+            <!-- Dynamic Passage Cards Inserted Here -->
+        </div>
+    </div>
+
+    <!-- Quiz Section -->
+    <div id="quiz-view" class="quiz-view">
+        <div class="quiz-header-nav">
+            <button class="back-btn" onclick="showDashboard()">&#8594; القائمة الرئيسية</button>
+            <span id="model-title-display" style="font-weight: 800; color: var(--primary-red);"></span>
+        </div>
+
+        <!-- Progress -->
+        <div class="progress-container">
+            <div class="progress-info">
+                <span>التقدم</span>
+                <span id="progress-text">سؤال 1 من 10</span>
+            </div>
+            <div class="progress-bar-bg">
+                <div id="progress-fill" class="progress-bar-fill"></div>
+            </div>
+        </div>
+
+        <!-- Question Card -->
+        <div class="question-card">
+            <div><span id="record-tag" class="record-tag">RECORD</span></div>
+            <div id="question-text" class="question-text">Question text</div>
+            <div id="options-container" class="options-container"></div>
+            
+            <div class="actions-container">
+                <button id="action-btn" class="btn-action" onclick="handleAction()" disabled>تأكيد الإجابة</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Results Screen -->
+    <div id="results-card" class="results-card">
+        <h2>اكتمل الاختبار!</h2>
+        <div id="score-circle" class="score-circle">0%</div>
+        <div id="results-summary" class="results-summary">أجبت بشكل صحيح على 0 من 0</div>
+        
+        <div class="result-btns">
+            <button class="btn-action" onclick="restartCurrentQuiz()">إعادة المحاولة ↻</button>
+            <button class="btn-secondary" onclick="showDashboard()">العودة للقائمة الرئيسية</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Exact cards/boxes extracted from the PDF without merging
+    const passagesData = [
+        // 1
+        {
+            title: "CAFFEINE AND NON-REM SLEEP",
+            questions: [
+                { q: "What is the most important idea about non-REM sleep?", options: ["Muscles relax", "Breathing slows down", "Our bodies organize and restore functions"], correct: 2 }
+            ]
+        },
+        // 2
+        {
+            title: "PLANTS",
+            questions: [
+                { q: "What did the professor add about plant defense?", options: ["Caffeine kills insects completely", "Insects remember the plant and avoid it"], correct: 1 }
+            ]
+        },
+        // 3
+        {
+            title: "RESEARCH TASK",
+            questions: [
+                { q: "Where does the lecturer tell the students to search first?", options: ["Google", "Library", "Wikipedia", "Books"], correct: 0 }
+            ]
+        },
+        // 4
+        {
+            title: "EIFFEL TOWER",
+            questions: [
+                { q: "What is the conversation mainly about?", options: ["The history of the Eiffel Tower", "Why the tower is still standing"], correct: 0 },
+                { q: "What does the student think is easy?", options: ["Finding enough people", "Why the tower is still standing"], correct: 1 }
+            ]
+        },
+        // 5
+        {
+            title: "SURVEY",
+            questions: [
+                { q: "What does the professor suggest?", options: ["That it is difficult work", "Finding enough people"], correct: 0 },
+                { q: "What did the students ask about?", options: ["Finding enough people", "That it is difficult work"], correct: 0 }
+            ]
+        },
+        // 6
+        {
+            title: "AIRLINES",
+            questions: [
+                { q: "What is the name of the company?", options: ["Alies Airlines", "Global Airlines", "Express Air"], correct: 0 },
+                { q: "What is the flight distance?", options: ["1000 km", "1500 km", "2000 km"], correct: 1 }
+            ]
+        },
+        // 7
+        {
+            title: "JOB APPLICATION",
+            questions: [
+                { q: "Why does Ali call Mohammed?", options: ["To ask about the meeting time", "To ask about tickets"], correct: 0 },
+                { q: "When does the customer want to travel?", options: ["Monday", "Tuesday", "Wednesday"], correct: 1 },
+                { q: "What type of ticket does the customer want?", options: ["One way", "Round trip"], correct: 1 },
+                { q: "When is the ticket booked?", options: ["Tuesday", "Wednesday", "Thursday"], correct: 1 }
+            ]
+        },
+        // 8
+        {
+            title: "NEW CAR TECHNOLOGY",
+            questions: [
+                { q: "What is the main idea of the talk?", options: ["A new car technology that could increase sales", "Car maintenance"], correct: 0 }
+            ]
+        },
+        // 9
+        {
+            title: "ADHD TOPIC",
+            questions: [
+                { q: "What does the speaker say about ADHD?", options: ["It affects sleeping only.", "It cannot be treated.", "It only affects adults.", "It is more serious (or critical) in children."], correct: 3 }
+            ]
+        },
+        // 10
+        {
+            title: "MANAGER ANNOUNCEMENT",
+            questions: [
+                { q: "What is the main point of this announcement?", options: ["Hiring a worker", "Fired", "Manager", "Death"], correct: 3 }
+            ]
+        },
+        // 11
+        {
+            title: "OVERBOOKING",
+            questions: [
+                { q: "According to the passage, which is correct?", options: ["Some companies use overbooking.", "No companies use overbooking."], correct: 0 },
+                { q: "How many people lose seats every year?", options: ["10,000", "50,000", "100,000"], correct: 1 }
+            ]
+        },
+        // 12
+        {
+            title: "SOFTWARE ENGINEERING",
+            questions: [
+                { q: "What is the most important idea from the listening?", options: ["It is complicated", "It has four steps", "It is important in Software Engineering"], correct: 2 }
+            ]
+        },
+        // 13
+        {
+            title: "ALGORITHMS (COUNT)",
+            questions: [
+                { q: "How many examples did the professor mention about algorithms in the last lecture?", options: ["2", "3", "4", "5"], correct: 2 },
+                { q: "What is the main idea of the listening?", options: ["Algorithms are used in daily life.", "Algorithms are difficult."], correct: 0 }
+            ]
+        },
+        // 14
+        {
+            title: "First Computer MCQ",
+            questions: [
+                { q: "Why was the first computer invented?", options: ["For schools.", "For the U.S. Army.", "For scientists."], correct: 1 },
+                { q: "What was the most important feature?", options: ["It was very fast.", "It was very heavy.", "It was very small."], correct: 0 }
+            ]
+        },
+        // 15
+        {
+            title: "Solar / Renewable Energy",
+            questions: [
+                { q: "What does the speaker say about solar or renewable energy?", options: ["It is cheap and easy to use.", "It is expensive but important for the future.", "It is useless and not reliable.", "It causes more pollution."], correct: 1 }
+            ]
+        },
+        // 16
+        {
+            title: "Brazil",
+            questions: [
+                { q: "Brazil said 200 million population reached in which year?", options: ["For 135 years", "For 100 years"], correct: 0 },
+                { q: "What is the main idea of the text?", options: ["Brazil does not get tourists.", "Tourism in Brazil"], correct: 0 },
+                { q: "When was the speaker supposed to visit it?", options: ["In summer.", "In winter."], correct: 0 }
+            ]
+        },
+        // 17
+        {
+            title: "Algorithm",
+            questions: [
+                { q: "What's the example the student gave the lecturer about the algorithm?", options: ["Solving a math problem", "Writing a computer Program.", "Making a cup of tea.", "Walking for a certain distance."], correct: 2 }
+            ]
+        },
+        // 18
+        {
+            title: "Rise in Candy Prices",
+            questions: [
+                { q: "What is the speaker mainly talking about?", options: ["The rise in candy prices.", "Making candy."], correct: 0 },
+                { q: "What is the adults' attitude toward the rise?", options: ["They support the rise in prices.", "They oppose the rise."], correct: 0 }
+            ]
+        },
+        // 19
+        {
+            title: "Importance of Milk",
+            questions: [
+                { q: "What was the main message of the speaker?", options: ["Milk is expensive.", "Many people do not drink enough milk.", "Milk tastes bad.", "Children should avoid milk."], correct: 1 }
+            ]
+        },
+        // 20
+        {
+            title: "Train / Package",
+            questions: [
+                { q: "When will he actually book the train?", options: ["On Friday", "He will book it on Sunday."], correct: 1 },
+                { q: "Which package does he actually choose?", options: ["Economy package.", "First class package"], correct: 0 }
+            ]
+        },
+        // 21
+        {
+            title: "Test Conversation",
+            questions: [
+                { q: "What is the test about?", options: ["It is about Chapter 5", "It is about Chapter 7."], correct: 1 },
+                { q: "What happened on Tuesday?", options: ["Something happened at the library (Problem/Closed).", "Test was canceled."], correct: 0 },
+                { q: "What is the conversation mainly about?", options: ["It is about the test.", "About the library."], correct: 0 }
+            ]
+        },
+        // 22
+        {
+            title: "Eyad & English Learning",
+            questions: [
+                { q: "Why is Eyad good at English?", options: ["Because he studies grammar a lot.", "Because he watches English movies.", "Because he speaks English a lot with people.", "Because he lives abroad."], correct: 2 },
+                { q: "Why should a person learn English?", options: ["Because it is easy.", "Because everyone speaks it.", "Because the person wants to learn it and is interested.", "Because it is required at school."], correct: 2 }
+            ]
+        },
+        // 23
+        {
+            title: "TRADE AND PRINCESS",
+            questions: [
+                { q: "What units does the lecturer ask students to study?", options: ["Units 6 to 10, except unit 9.", "Units 1 to 5."], correct: 0 }
+            ]
+        },
+        // 24
+        {
+            title: "EMPLOYMENT",
+            questions: [
+                { q: "What does 'underemployed' mean?", options: ["Unemployed.", "Employed full time."], correct: 0 }
+            ]
+        },
+        // 25
+        {
+            title: "OVERFISHING",
+            questions: [
+                { q: "How can countries reduce overfishing?", options: ["If they cooperate with each other.", "Banning fishing."], correct: 0 },
+                { q: "What does the speaker warn about?", options: ["Overfishing.", "Pollution."], correct: 0 },
+                { q: "What is one result of overfishing?", options: ["Damage to the sea.", "Fish price rise."], correct: 0 },
+                { q: "What activity is mentioned as a cause of the problem?", options: ["Illegal fishing.", "Tourism."], correct: 0 }
+            ]
+        },
+        // 26
+        {
+            title: "GREAT MOSQUE OF CÓRDOBA",
+            questions: [
+                { q: "What is the most important fact mentioned by the lecturer?", options: ["It was the largest mosque in Europe.", "It is very old."], correct: 0 }
+            ]
+        },
+        // 27
+        {
+            title: "NEW ZEALAND HOUSING CRISIS",
+            questions: [
+                { q: "What is the main idea?", options: ["Housing crisis.", "Building designs."], correct: 0 }
+            ]
+        },
+        // 28
+        {
+            title: "Bear and Speed",
+            questions: [
+                { q: "How many types of beer are there?", options: ["Five types", "Eight types of beer."], correct: 1 },
+                { q: "What is the speed mentioned?", options: ["40 km.", "20 km."], correct: 0 }
+            ]
+        },
+        // 29
+        {
+            title: "Life Expectancy",
+            questions: [
+                { q: "Who lives longer, women or men?", options: ["Women live longer than men. The average age is 74 years.", "Men live longer."], correct: 0 }
+            ]
+        },
+        // 30
+        {
+            title: "Memory Book",
+            questions: [
+                { q: "What does Arwa make?", options: ["She makes a memory book.", "She makes a diary."], correct: 0 },
+                { q: "What is the answer to the second question?", options: ["Notes.", "Letters."], correct: 0 }
+            ]
+        },
+        // 31
+        {
+            title: "Starlite",
+            questions: [
+                { q: "What is the benefit of Starlite?", options: ["It reduces fire.", "It provides energy."], correct: 0 }
+            ]
+        },
+        // 32
+        {
+            title: "Music & Shopping Choices",
+            questions: [
+                { q: "How does music affect people's food choices?", options: ["Loud music makes fast food, soft music makes healthy food.", "Music has no effect."], correct: 0 },
+                { q: "Why does this happen?", options: ["Because soft music makes people feel relaxed.", "Because loud music is annoying."], correct: 0 },
+                { q: "What does the teacher think the research needs?", options: ["More study.", "No more work."], correct: 0 },
+                { q: "What does the teacher think music can affect?", options: ["People's feelings.", "People's age."], correct: 0 }
+            ]
+        },
+        // 33
+        {
+            title: "Pizza Order",
+            questions: [
+                { q: "How much is the pizza?", options: ["50 SR", "65 SR."], correct: 1 }
+            ]
+        },
+        // 34
+        {
+            title: "TIGERS (DETAILED CORE)",
+            questions: [
+                { q: "How many types of tigers are there?", options: ["Five types", "There are eight types."], correct: 1 },
+                { q: "What is the speed of the black tiger?", options: ["40 kilometers per hour.", "20 km/h."], correct: 0 },
+                { q: "What is the most important thing mentioned about the tiger?", options: ["It is afraid of water and eats different kinds of meat.", "It is friendly."], correct: 0 },
+                { q: "What does the tiger eat?", options: ["horse.", "plants."], correct: 0 },
+                { q: "What is the main idea of the passage?", options: ["Saving tigers from extinction.", "Hunting tigers."], correct: 0 },
+                { q: "What is one of the reasons tigers are endangered?", options: ["Illegal hunting.", "Climate change."], correct: 0 },
+                { q: "What can help protect tigers?", options: ["Creating wildlife reserves.", "Exporting tigers."], correct: 0 }
+            ]
+        },
+        // 35
+        {
+            title: "COMPUTER (HISTORY)",
+            questions: [
+                { q: "What year was mentioned about the first computer?", options: ["1950", "1962."], correct: 1 },
+                { q: "What was the size of the first computer?", options: ["It was huge and filled an entire room.", "Small."], correct: 0 }
+            ]
+        },
+        // 36
+        {
+            title: "PIZZA DELIVERY",
+            questions: [
+                { q: "When will the order arrive?", options: ["After 30 mins", "After one hour."], correct: 1 }
+            ]
+        },
+        // 37
+        {
+            title: "MUSHROOMS",
+            questions: [
+                { q: "Why can eating wild mushrooms be dangerous?", options: ["They can contain toxins that cause poisoning.", "They taste bad."], correct: 0 }
+            ]
+        },
+        // 38
+        {
+            title: "GEOGRAPHY (EXPECTED)",
+            questions: [
+                { q: "What is the passage mainly about?", options: ["Geography.", "History."], correct: 0 },
+                { q: "Which is the second largest river by area?", options: ["Nile River", "Amazon River."], correct: 1 }
+            ]
+        },
+        // 39
+        {
+            title: "COMPUTER (EXPECTED)",
+            questions: [
+                { q: "When was the first electronic computer created?", options: ["1940.", "1950."], correct: 0 },
+                { q: "When was the first personal computer created?", options: ["1960.", "1970."], correct: 1 },
+                { q: "What is one disadvantage of old computers?", options: ["Their size was very large.", "High cost."], correct: 0 }
+            ]
+        },
+        // 40
+        {
+            title: "Pepsi",
+            questions: [
+                { q: "What is the main idea of the listening?", options: ["The history of Pepsi.", "Making soft drinks."], correct: 0 },
+                { q: "What extra information does the speaker give?", options: ["That soft drinks like Pepsi are unhealthy.", "Pepsi is cheap."], correct: 0 }
+            ]
+        },
+        // 41
+        {
+            title: "IKEA",
+            questions: [
+                { q: "What is the new idea in IKEA?", options: ["Custom furniture.", "Discounts."], correct: 0 },
+                { q: "Where is the first branch of IKEA located?", options: ["Sweden.", "Norway."], correct: 0 },
+                { q: "When did IKEA launch its first branch in Norway?", options: ["In 1950", "In 1963."], correct: 1 }
+            ]
+        },
+        // 42
+        {
+            title: "Queen Elizabeth II",
+            questions: [
+                { q: "What is an important fact about Queen Elizabeth II?", options: ["She raced birds.", "She was a pilot."], correct: 0 },
+                { q: "When will the students present their presentation?", options: ["on monday", "on sunday."], correct: 1 },
+                { q: "Which chapters will be included in the quiz?", options: ["Chapters 1-2.", "Chapters 3-4."], correct: 0 }
+            ]
+        },
+        // 43
+        {
+            title: "The Telescope",
+            questions: [
+                { q: "What is the main idea of the telescope?", options: ["To make objects look bigger.", "To take photos."], correct: 0 },
+                { q: "When was the telescope invented?", options: ["In 1500", "In 1608."], correct: 1 },
+                { q: "Who invented it?", options: ["Galileo.", "Newton."], correct: 0 },
+                { q: "What nationality is Galileo?", options: ["Italian.", "Spanish."], correct: 0 }
+            ]
+        }
+    ];
+
+    // Build Collections
+    const quizCollections = {};
+
+    // Individual Card Quizzes
+    passagesData.forEach((p, idx) => {
+        const qList = p.questions.map(q => ({ ...q, record: p.title }));
+        quizCollections[`p_${idx + 1}`] = {
+            title: `البطاقة ${idx + 1}: ${p.title}`,
+            questions: qList
+        };
+    });
+
+    // Helper to group questions
+    function getGroupQuestions(startIdx, endIdx) {
+        let list = [];
+        for (let i = startIdx; i <= endIdx && i < passagesData.length; i++) {
+            const p = passagesData[i];
+            p.questions.forEach(q => {
+                list.push({ ...q, record: p.title });
+            });
+        }
+        return list;
+    }
+
+    quizCollections['g_1_10'] = { title: "كويز مجمع (البطاقات 1 - 10)", questions: getGroupQuestions(0, 9) };
+    quizCollections['g_11_20'] = { title: "كويز مجمع (البطاقات 11 - 20)", questions: getGroupQuestions(10, 19) };
+    quizCollections['g_21_30'] = { title: "كويز مجمع (البطاقات 21 - 30)", questions: getGroupQuestions(20, 29) };
+    quizCollections['g_31_40'] = { title: "كويز مجمع (البطاقات 31 - 40)", questions: getGroupQuestions(30, 39) };
+    quizCollections['g_41_end'] = { title: "كويز مجمع (البطاقات 41 - الأخيرة)", questions: getGroupQuestions(40, passagesData.length - 1) };
+    quizCollections['g_all'] = { title: "الاختبار الشامل لجميع البطاقات", questions: getGroupQuestions(0, passagesData.length - 1) };
+
+    // Render Dashboard Grid
+    function initDashboard() {
+        const grid = document.getElementById('passages-grid');
+        grid.innerHTML = '';
+        
+        passagesData.forEach((p, idx) => {
+            const card = document.createElement('div');
+            card.className = 'model-card';
+            card.onclick = () => startQuiz(`p_${idx + 1}`);
+            card.innerHTML = `
+                <div>
+                    <h3>البطاقة ${idx + 1}: ${p.title}</h3>
+                    <p>كويز خاص بهذه البطاقة فقط.</p>
+                </div>
+                <span class="badge-count">${p.questions.length} أسئلة</span>
+            `;
+            grid.appendChild(card);
+        });
+
+        // Set group counts
+        document.getElementById('count-all').innerText = `${quizCollections['g_all'].questions.length} سؤالاً`;
+        document.getElementById('count-1-10').innerText = `${quizCollections['g_1_10'].questions.length} سؤالاً`;
+        document.getElementById('count-11-20').innerText = `${quizCollections['g_11_20'].questions.length} سؤالاً`;
+        document.getElementById('count-21-30').innerText = `${quizCollections['g_21_30'].questions.length} سؤالاً`;
+        document.getElementById('count-31-40').innerText = `${quizCollections['g_31_40'].questions.length} سؤالاً`;
+        document.getElementById('count-41-end').innerText = `${quizCollections['g_41_end'].questions.length} سؤالاً`;
+    }
+
+    // State Variables
+    let currentQuizKey = '';
+    let currentQuestions = [];
+    let currentIndex = 0;
+    let score = 0;
+    let selectedOptionIndex = null;
+    let isChecked = false;
+
+    function startQuiz(quizKey) {
+        currentQuizKey = quizKey;
+        currentQuestions = quizCollections[quizKey].questions;
+        currentIndex = 0;
+        score = 0;
+
+        document.getElementById('dashboard').style.display = 'none';
+        document.getElementById('results-card').style.display = 'none';
+        document.getElementById('quiz-view').style.display = 'block';
+        document.getElementById('model-title-display').innerText = quizCollections[quizKey].title;
+
+        loadQuestion();
+    }
+
+    function showDashboard() {
+        document.getElementById('quiz-view').style.display = 'none';
+        document.getElementById('results-card').style.display = 'none';
+        document.getElementById('dashboard').style.display = 'flex';
+    }
+
+    function restartCurrentQuiz() {
+        startQuiz(currentQuizKey);
+    }
+
+    function loadQuestion() {
+        isChecked = false;
+        selectedOptionIndex = null;
+
+        const qData = currentQuestions[currentIndex];
+        
+        // Progress update
+        const total = currentQuestions.length;
+        document.getElementById('progress-text').innerText = `سؤال ${currentIndex + 1} من ${total}`;
+        document.getElementById('progress-fill').style.width = `${((currentIndex) / total) * 100}%`;
+
+        // Load Question details
+        document.getElementById('record-tag').innerText = qData.record || "QUESTION";
+        document.getElementById('question-text').innerText = qData.q;
+
+        // Render Options
+        const optionsContainer = document.getElementById('options-container');
+        optionsContainer.innerHTML = '';
+
+        qData.options.forEach((opt, idx) => {
+            const letter = String.fromCharCode(65 + idx);
+            const item = document.createElement('div');
+            item.className = 'option-item';
+            item.id = `opt-${idx}`;
+            item.onclick = () => selectOption(idx);
+
+            item.innerHTML = `
+                <input type="radio" name="quiz-opt" id="radio-${idx}" value="${idx}">
+                <span><strong>${letter}.</strong> ${opt}</span>
+            `;
+            optionsContainer.appendChild(item);
+        });
+
+        // Reset Action Button
+        const actionBtn = document.getElementById('action-btn');
+        actionBtn.innerText = 'تأكيد الإجابة';
+        actionBtn.disabled = true;
+    }
+
+    function selectOption(idx) {
+        if (isChecked) return;
+
+        selectedOptionIndex = idx;
+        const items = document.querySelectorAll('.option-item');
+        items.forEach((item, i) => {
+            if (i === idx) {
+                item.classList.add('selected');
+                document.getElementById(`radio-${i}`).checked = true;
+            } else {
+                item.classList.remove('selected');
+            }
+        });
+
+        document.getElementById('action-btn').disabled = false;
+    }
+
+    function handleAction() {
+        if (!isChecked) {
+            checkAnswer();
+        } else {
+            nextQuestion();
+        }
+    }
+
+    function checkAnswer() {
+        isChecked = true;
+        const qData = currentQuestions[currentIndex];
+        const isCorrect = selectedOptionIndex === qData.correct;
+
+        if (isCorrect) score++;
+
+        // Feedback styling
+        qData.options.forEach((_, idx) => {
+            const item = document.getElementById(`opt-${idx}`);
+            item.classList.add('disabled');
+            item.classList.remove('selected');
+
+            if (idx === qData.correct) {
+                item.classList.add('correct');
+                item.innerHTML += `<span class="feedback-badge">✓</span>`;
+            } else if (idx === selectedOptionIndex && !isCorrect) {
+                item.classList.add('wrong');
+                item.innerHTML += `<span class="feedback-badge">✗</span>`;
+            }
+        });
+
+        // Action button transition
+        const actionBtn = document.getElementById('action-btn');
+        if (currentIndex < currentQuestions.length - 1) {
+            actionBtn.innerText = 'السؤال التالي ←';
+        } else {
+            actionBtn.innerText = 'عرض النتيجة النهائية 🏆';
+        }
+    }
+
+    function nextQuestion() {
+        currentIndex++;
+        if (currentIndex < currentQuestions.length) {
+            loadQuestion();
+        } else {
+            showResults();
+        }
+    }
+
+    function showResults() {
+        document.getElementById('quiz-view').style.display = 'none';
+        
+        const total = currentQuestions.length;
+        const percentage = Math.round((score / total) * 100);
+
+        document.getElementById('score-circle').innerText = `${percentage}%`;
+        document.getElementById('results-summary').innerText = `أجبت بشكل صحيح على ${score} من أصل ${total} سؤال.`;
+        
+        document.getElementById('results-card').style.display = 'block';
+    }
+
+    window.onload = initDashboard;
+</script>
+
+</body>
+</html>
